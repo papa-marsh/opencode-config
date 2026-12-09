@@ -23,7 +23,6 @@ Context is persisted across different layers of the agentic architecture and in 
 
 - Gobal opencode `AGENTS.md` file
 - Opencode primitives (skills, commands, agents)
-- Agent context artifacts in `~/.config/opencode/context/`
 - Repo `README.md`s and `AGENTS.md` files
 - Documentation that lives within a repo
 
@@ -32,7 +31,7 @@ Context is persisted across different layers of the agentic architecture and in 
 The following are illustrative, not prescriptive. They are intended to guide your thinking, not serve as a checklist. You, the agent, should sensibly determine what is relevant and important.
 
 - Did we learn about a new repo or interaction that should be added to the `platform` skill? 
-- Did we deepen our understanding of any domain, component, or service in a way that should be persisted in a skill or `~/.config/opencode/context/` file?
+- Did we deepen our understanding of any domain, component, or service in a way that should be persisted in a skill?
 - Did we run into friction, inconsistencies, or incompleteness when loading a skill or reading documentation?
 - Are all the docs/context/skill artifacts complete and up-to-date given our current understanding?
 - Was a new feature added or discovered that should be added to a repo's `AGENTS.md` file?

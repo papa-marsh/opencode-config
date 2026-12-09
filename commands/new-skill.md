@@ -2,7 +2,7 @@
 description: Collaborative skill authoring. Extract tacit knowledge, draft and validate a SKILL.md.
 ---
 
-Load the `authoring-context` skill for authoring principles and validation criteria, and the `opencode` skill for skill file mechanics. Read `~/.config/opencode/context/code-workflow-context` and `~/.config/opencode/context/code-workflow-meta` for CODE workflow framework context — skill types, context architecture, where skills fit.
+Load the `authoring-context` skill for authoring principles and validation criteria, and the `opencode` skill for skill file mechanics.
 
 The user wants to author a skill named: **$ARGUMENTS**
 
@@ -19,8 +19,6 @@ Work through these questions with the user. Don't treat them as a checklist — 
 1. **What question does this skill answer?** A good skill is organized around a single clear question.
 2. **Who loads it and when?** What agent, in what situation, reaches for this skill?
 3. **What changes after loading?** What can an agent do after loading this that it couldn't before?
-
-Classify the skill type (Domain, Tech, Task, Meta) — this shapes what content matters and how much upfront research is useful.
 
 ## Collaborative Knowledge Extraction
 
@@ -51,6 +49,5 @@ Refine collaboratively until the user is satisfied.
 
 **After the skill is created**, update all relevant framework references:
 
-- Skill inventory tables in `~/.config/opencode/context/code-workflow-meta.md` and `code-workflow-context.md`
 - Agent definitions that may need to invoke the skill (`~/.config/opencode/agents/`), including the Go agent's skills table
 - Any other context docs that reference the skill catalog
