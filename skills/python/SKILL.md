@@ -11,7 +11,7 @@ How this team writes Python. Load this when working in any Python repo. Repo-spe
 
 ## Typing Discipline
 
-Type hints are not optional. Mypy runs in strict mode across all repos.
+Type hints are not optional. ty type-checks every repo with its strict rule set.
 
 **Hard rules:**
 - Type hints on every function signature — arguments and return types, including `-> None`
@@ -20,13 +20,30 @@ Type hints are not optional. Mypy runs in strict mode across all repos.
 - `StrEnum` for string-valued enums (not plain strings, not `Enum` with string values)
 - `TypedDict` with `NotRequired` for structured dictionaries — not `dict[str, Any]`
 - `TYPE_CHECKING` guard for import-only types to avoid circular imports
+- Type arguments on every generic: `list[Any]`, `Callable[..., Any]`, never bare `list` or `Callable`
 
 **Patterns you'll see and should follow:**
 - Type aliases for complex signatures: `RetryableApiExceptionStrategyT = tuple[str, str, int, list[float]]`
 - `@typing.override` on method overrides
 - Generic classes with type parameters for type-safe specialization (e.g., `APIClient[SpecificProvider]`)
+- Decorators that keep the wrapped function's signature via `ParamSpec`: `def deco[**P, R](func: Callable[P, R]) -> Callable[P, R]`
 
-**Mypy strictness:** All `disallow_untyped_*` flags are on. Tests may be excluded from mypy in some repos, but production code is always checked.
+**Type checker: ty** ([docs](https://docs.astral.sh/ty/)). Run it with `uv run ty check`. New projects add it with `uv add --dev ty` and this rule set in `pyproject.toml`:
+
+```toml
+[tool.ty.rules]
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-unresolved-reference = "warn"
+unsound-return = "error"
+```
+
+- Warnings fail the check. Fix findings in the code; reach for a suppression only when the checker cannot model the library involved.
+- Suppress with `# ty: ignore[rule-name]`. ty does not honor mypy-style `# type: ignore[code]` comments.
+- Ruff's `ANN` group enforces annotation coverage (with `ANN401` ignored, so `Any` stays available). ty itself does not flag unannotated functions.
+- ty reads untyped third-party source directly, so missing stubs need no suppression. Add a `types-*` package only when it matches the installed library's major version: stale stubs replace the library's real types with `Unknown`.
+- ty skips gitignored files. Generated or secret modules are not checked themselves, but their types still resolve for the code that imports them.
+- Tests may sit outside the checked paths in some repos, but production code is always checked.
 
 ---
 
@@ -40,6 +57,7 @@ Type hints are not optional. Mypy runs in strict mode across all repos.
 - `UP` (pyupgrade) — use modern Python syntax. f-strings over `.format()`, `|` unions over `Union`, etc.
 - `B` (bugbear) — catches common bugs. Mutable default arguments, bare `except`, etc.
 - `PTH` — `pathlib.Path` over `os.path`.
+- `ANN` — every function fully annotated.
 - `I` (isort) — import ordering is automated. Don't hand-sort.
 
 **Comments:** Terse. Explain unusual behavior and complex logic. Don't narrate what the code does — it should be self-evident from types and names. No docstring boilerplate on trivial methods.

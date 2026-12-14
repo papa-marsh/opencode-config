@@ -61,7 +61,7 @@ Application repositories conventionally live in `~/Repositories`; check for the 
 
 ### hass-maestro (library)
 
-**What:** Strongly-typed Python automation framework for Home Assistant, packaged as an installable library (import name `maestro`). Connects to HA via WebSocket and REST. Python 3.14+, Flask, SQLAlchemy, Redis, APScheduler, structlog, uv. All initialization is constructor-driven (`MaestroApp`); no import-time side effects. Public repo: `github.com/papa-marsh/hass-maestro`. Published to PyPI as `hass-maestro`; releases are cut by pushing a `v*` git tag, which triggers a GitHub Actions workflow that publishes via PyPI trusted publishing (OIDC, no tokens). CI (ruff, mypy, pytest) runs on GitHub Actions.
+**What:** Strongly-typed Python automation framework for Home Assistant, packaged as an installable library (import name `maestro`). Connects to HA via WebSocket and REST. Python 3.14+, Flask, SQLAlchemy, Redis, APScheduler, structlog, uv. All initialization is constructor-driven (`MaestroApp`); no import-time side effects. Public repo: `github.com/papa-marsh/hass-maestro`. Published to PyPI as `hass-maestro`; releases are cut by pushing a `v*` git tag, which triggers a GitHub Actions workflow that publishes via PyPI trusted publishing (OIDC, no tokens). CI (ruff, ty, pytest) runs on GitHub Actions.
 
 **Repo:** `~/Repositories/hass-maestro`
 
